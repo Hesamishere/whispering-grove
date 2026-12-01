@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نجواهای جنگل — Whispering Grove</title>
+<style>
+:root{--bg:#0a1416;--ink:#e8e2c8}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#wrap{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9}
+canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+#hud{position:absolute;top:2%;left:2%;right:2%;display:flex;justify-content:space-between;font-size:clamp(11px,2.4vw,22px);pointer-events:none;text-shadow:0 2px 0 #000}
+.hp{color:#e0506a}.hp i{color:#4a2a30;font-style:normal}
+#msg{position:absolute;bottom:9%;left:8%;right:8%;text-align:center;font-size:clamp(12px,2.6vw,24px);opacity:0;transition:opacity .4s;text-shadow:0 2px 0 #000;pointer-events:none}
+#msg.on{opacity:1}
+#pad{display:none;position:absolute;left:0;right:0;bottom:2%;justify-content:space-between;padding:0 3%;direction:ltr;pointer-events:none}
+#pad div{display:flex;gap:2vw;pointer-events:auto}
+#pad button{width:11vmin;height:11vmin;border-radius:50%;border:2px solid #7ee0d0;background:rgba(10,20,22,.55);color:var(--ink);font-size:5vmin;touch-action:none}
+@media (pointer:coarse){#pad{display:flex}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <div id="hud"></div>
+  <div id="msg"></div>
+  <div id="pad">
+    <div><button data-k="l">◀</button><button data-k="r">▶</button></div>
+    <div><button data-k="dash">💨</button><button data-k="atk">⚔</button><button data-k="jump">⤒</button></div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
